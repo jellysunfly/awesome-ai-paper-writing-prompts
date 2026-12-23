@@ -11,6 +11,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "paper-writing-ko/references/PROMPTS.md"
+EN_DOC = ROOT / "paper-writing-en/references/PROMPTS.md"
 GITHUB = ROOT / "sources/github.csv"
 KST = timezone(timedelta(hours=9))
 HEAD = re.compile(r"^#{2,3} ((?:[A-F]\d+|P0))\. (.+)$", re.M)
@@ -72,36 +73,101 @@ def sections(doc):
     check("P0" in parsed,"Missing P0")
     return parsed
 
-def validate(doc,rows):
-    check(doc==render(doc,rows),"Source table out of sync. Run python3 tools/manage.py build")
+def without_code(text):
+    return re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", text, flags=re.M|re.S)
+
+def slug(heading):
+    return re.sub(r'[^\w\- ]', '', heading.lower()).replace(' ', '-')
+
+def generated(doc, name, lines):
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    check(doc.count(start)==doc.count(end)==1 and doc.index(start)<doc.index(end),
+          f"Missing or duplicate {name} markers")
+    return doc.split(start)[0] + "\n".join([start, "", *lines, "", end]) + doc.split(end)[1]
+
+def render_english(ko, en):
+    korean, english = sections(ko), sections(en)
+    check(list(korean)==list(english), "KO/EN prompt IDs or order differ")
+    index = ["| English | 한국어 |", "|---|---|"]
+    for key in korean:
+        left = f"{key}. {english[key][0]}"
+        right = f"{key}. {korean[key][0]}"
+        index.append(f"| [{left}](#{slug(left)}) | [{right}](../../paper-writing-ko/references/PROMPTS.md#{slug(right)}) |")
+    en = generated(en, "index", index)
+    return generated(en, "references", [f"[{k}]: {url}" for k,url in REF.findall(ko)])
+
+def prompt_sources(body):
+    notes = without_code(body)
+    return (set(re.findall(r"\[([A-Za-z0-9_.-]+)\](?![\(:])", notes)),
+            set(re.findall(r"\]\((https://[^)\s]+)\)", notes)))
+
+def compare_editions(korean, english):
+    check(list(korean)==list(english), "KO/EN prompt IDs or order differ")
+    for key, (_,body,blocks) in korean.items():
+        _, other, translated = english[key]
+        check(len(blocks)==len(translated), f"{key}: different block counts")
+        check(prompt_sources(body)==prompt_sources(other), f"{key}: different source keys or URLs")
+        for n,(ko,en) in enumerate(zip(blocks,translated),1):
+            label = f"{key} block {n}"
+            check(ko.strip() and en.strip(), f"{label}: empty block")
+            check(ko!=en and re.search(r"[A-Za-z]",en) and not re.search(r"[가-힣]",en),
+                  f"{label}: check English translation")
+            check(ko.count("{")==ko.count("}")==en.count("{")==en.count("}"),
+                  f"{label}: different or unbalanced input fields")
+
+def validate_prompts(doc,parts):
     check(len(re.findall(r"^```",doc,re.M))%2==0,"Unbalanced code fences")
-    parts = sections(doc)
-    clean = re.sub(r"^```[^\n]*\n.*?^```[ \t]*$","",doc,flags=re.M|re.S)
-    anchors = [re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-') for h in re.findall(r"^#{1,6} (.+)$",clean,re.M)]
-    anchors += re.findall(r'<a id="([^"]+)"></a>',clean)
-    check(len(anchors)==len(set(anchors)),"Duplicate heading or ID")
+    check(len(re.findall(r"^```text$",doc,re.M))==sum(len(p[2]) for p in parts.values()),
+          "Unassigned or malformed prompt block")
+    clean = without_code(doc)
     refs = REF.findall(clean)
     known = {key.lower() for key,url in refs}
     check(len(known)==len(refs),"Duplicate URL key")
-    for target in re.findall(r"\]\(#([^)]+)\)",clean):
-        check(target in anchors,"Broken anchor #"+target)
     for key in re.findall(r"\[([A-Za-z0-9_.-]+)\](?![\(:])",clean):
         check(key.lower() in known, "Undefined source ["+key+"]")
     for k in parts:
         check(re.search(r'\['+k+r'(?:\s|\.|\])',clean), "Missing table of contents entry "+k)
-    for fname in ("README.md","README.ko.md","GUIDE.md","paper-writing-ko/SKILL.md"):
-        path=ROOT/fname
-        if not path.exists():
-            continue
-        for link in re.findall(r"\]\(([^)]+)\)",path.read_text(encoding="utf-8")):
-            if link.startswith(("https://","http://","#")) or link=="sources/catalog.csv":
+
+def validate_links(ko,en):
+    docs = {DOC:ko, EN_DOC:en}
+    for name in ("README.md","README.ko.md","GUIDE.md","paper-writing-ko/SKILL.md",
+                 "paper-writing-en/SKILL.md","examples/CHECKS.md","examples/CHECKS.en.md"):
+        path=ROOT/name
+        docs[path]=path.read_text(encoding="utf-8")
+    anchors={}
+    for path,doc in docs.items():
+        clean=without_code(doc)
+        ids = [slug(h) for h in re.findall(r"^#{1,6} (.+)$",clean,re.M)]
+        ids += re.findall(r'<a id="([^"]+)"></a>',clean)
+        check(len(ids)==len(set(ids)),f"Duplicate heading or ID in {path.name}")
+        anchors[path]=set(ids)
+    for path,doc in docs.items():
+        for link in re.findall(r"\]\(([^)]+)\)",without_code(doc)):
+            if link.startswith(("https://","http://")):
                 continue
             name,sep,target=link.partition('#')
-            dest=(path.parent/name).resolve()
-            check(dest.is_file(),"Unknown local file "+name)
-            if sep and dest==DOC:
-                check(target in anchors,"Broken local anchor "+target)
-    print(f"OK · {len(parts)} prompts · {len(rows)} GitHub repos · {len(known)} reference keys · local links checked")
+            dest=(path.parent/name).resolve() if name else path
+            if dest==ROOT/"sources/catalog.csv":
+                continue  # The exporter validates the source documents before creating this file.
+            check(dest.is_file(),f"{path.name}: unknown local file {name}")
+            if sep:
+                check(target in anchors.get(dest,set()),f"{path.name}: broken local anchor {link}")
+
+def validate(doc,rows,en=None):
+    if en is None:
+        en=EN_DOC.read_text(encoding="utf-8")
+    check(doc==render(doc,rows),"Source table out of sync. Run python3 tools/manage.py build")
+    korean,english=sections(doc),sections(en)
+    validate_prompts(doc,korean)
+    validate_prompts(en,english)
+    compare_editions(korean,english)
+    check(en==render_english(doc,en) and REF.findall(doc)==REF.findall(en),
+          "English index or references out of sync. Run python3 tools/manage.py build")
+    validate_links(doc,en)
+    count=sum(len(part[2]) for part in korean.values())
+    print(f"OK · KO + EN · {len(korean)} prompts and {count} blocks per language · "
+          f"{len(rows)} GitHub repos · {len(REF.findall(doc))} reference keys · local links checked")
+
 
 def replace(path,data):
     tmp = path.with_suffix(path.suffix+".tmp")
@@ -136,9 +202,11 @@ def refresh(rows,args):
         w.writeheader()
         w.writerows(rows)
         new=render(DOC.read_text(encoding="utf-8"),rows)
-        validate(new,rows)
+        en=render_english(new,EN_DOC.read_text(encoding="utf-8"))
+        validate(new,rows,en)
         replace(GITHUB,output.getvalue())
         replace(DOC,new)
+        replace(EN_DOC,en)
     if failures:
         print("Not refreshed: "+", ".join(failures),file=sys.stderr)
         return 1
@@ -147,9 +215,12 @@ def refresh(rows,args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest="cmd",required=True)
-    for name in ("list","check","build"):
+    for name in ("check","build"):
         commands.add_parser(name)
-    p=commands.add_parser("prompt")
+    language=argparse.ArgumentParser(add_help=False)
+    language.add_argument("--lang",choices=("ko","en"),default="ko",help="prompt language (default: ko)")
+    commands.add_parser("list",parents=[language])
+    p=commands.add_parser("prompt",parents=[language])
     p.add_argument("id",type=str.upper)
     p.add_argument("--block",type=int,default=1,help="choose one of the numbered code blocks")
     p.add_argument("--without-p0",action="store_true")
@@ -157,7 +228,8 @@ def main():
     p.add_argument("ids",nargs="*")
     p.add_argument("--write",action="store_true",help="persist successful results in the CSV and Markdown")
     args=parser.parse_args()
-    doc=DOC.read_text(encoding="utf-8")
+    source=EN_DOC if getattr(args, "lang", "ko")=="en" else DOC
+    doc=source.read_text(encoding="utf-8")
     parts=sections(doc)
     if args.cmd=="list":
         for k,(title,*_) in parts.items():
@@ -177,10 +249,12 @@ def main():
             return refresh(rows,args)
         if args.cmd=="build":
             doc=render(doc,rows)
-        validate(doc,rows)
-        if args.cmd=="build":
+            en=render_english(doc,EN_DOC.read_text(encoding="utf-8"))
+            validate(doc,rows,en)
             replace(DOC,doc)
+            replace(EN_DOC,en)
         else:
+            validate(doc,rows)
             check((ROOT/"sources/catalog.csv").is_file(), "Run python3 tools/export_catalog.py")
 
 if __name__=="__main__":
