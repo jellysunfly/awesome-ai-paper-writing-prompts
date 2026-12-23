@@ -1,0 +1,84 @@
+id,repo,category,stars,checked_kst,via,original_stars,family,license,original_commit,use
+dariia-m,dariia-m/my_claude_skills,이번에 등록한 저장소,37,2026-12-23,API,,Dariia Mykhailyshyna,MIT,,D15. 원고 수치와 코드·결과를 연결하는 추적표
+JLGuo,yuanchuzhiyuan-JLGuo/cvpr-paper-research-skill,이번에 등록한 저장소,2,2026-12-23,API,,,MIT,,"A10, D12. 기존 결과와 예정 실험 구분, 비교 출처와 증거 점검"
+Reviewability,zhaodong929/Top-Conference-Reviewability-Skill,이번에 등록한 저장소,1,2026-12-23,API,,,MIT,,D13. 제목부터 결론까지 같은 범위의 주장을 하는지 확인
+Hiro,Hiro-Inagawa/paper-audit-skill,이번에 등록한 저장소,2,2026-12-23,API,,,MIT,,C8. 논문 유형과 투고처에 따라 문체 판단을 분리
+YHB,yhbcode000/paper-writing-skill,이번에 등록한 저장소,8,2026-12-23,API,,,Apache-2.0,,D14. 컴파일·참조·수치 점검과 수정 후 재검사
+Liang,Weixin-Liang/LLM-scientific-feedback,이번에 등록한 저장소,533,2026-12-23,API,,,CC BY 4.0,,D5. 피드백 연구의 공개 코드에 들어 있는 심사 개요 프롬프트
+Huang,jbhuang0604/awesome-tips,이번에 등록한 저장소,4821,2026-12-23,API,,Jia-Bin Huang,MIT,,"B4, B15. 저자가 공개한 X 작성 팁과 관련 연구·기호 설명"
+paper-orchestra,google-research/paper-orchestra,이번에 등록한 저장소,8174,2026-12-23,API,,,Apache-2.0,,개요·문헌·본문·도표 단계가 분리된 연구진 구현. 동명의 [PaperOrchestra]와 구분
+CVPR-kit,cvpr-org/author-kit,이번에 등록한 저장소,945,2026-12-23,API,,,미확인,,"D14, E9. 양식과 반박 예시. 제출 직전 해당 연도 공식 템플릿 재확인"
+humanizer,blader/humanizer,쓰기와 다듬기,83706,2026-12-23,API,"81,995†",,MIT,2026-12-20,AI 문체 신호
+gpt_academic,binary-husky/gpt_academic,쓰기와 다듬기,71785,2026-12-23,API,"71,790",gpt_academic,GPL-3.0,2026-01-25,LaTeX를 지키는 교정
+Imbad0202,Imbad0202/academic-research-skills,쓰기와 다듬기,61551,2026-12-23,API,"61,456",,CC BY-NC 4.0,2026-12-21,"제목 규칙, 자료 밖 내용 표시"
+K-Dense,K-Dense-AI/scientific-agent-skills,쓰기와 다듬기,61452,2026-12-23,API,"61,314",,MIT,2026-12-21,"증거 연결, 기밀 자료 주의"
+nature-skills,Yuan1z0825/nature-skills,쓰기와 다듬기,57993,2026-12-23,API,"57,545†",일부는 PengSida 사본,Apache-2.0,2026-12-23,"정독, 통계 단위, 학술지 답변서"
+Leey21,Leey21/awesome-ai-research-writing,쓰기와 다듬기,36902,2026-12-23,API,"36,881",Leey21,표시 없음,2026-08-19,"번역, 줄이기, 논리 검사, 실험 분석"
+ARIS,wanshuiyin/Auto-claude-code-research-in-sleep,쓰기와 다듬기,21236,2026-12-23,API,"21,182",,MIT,2026-12-21,"수치 감사, 인용 감사, 거절 논거, rebuttal"
+stop-slop,hardikpandya/stop-slop,쓰기와 다듬기,19783,2026-12-23,API,"19,697†",stop-slop,MIT,2026-03-18,"AI 문체, 수동태 의견"
+PengSida,pengsida/learning_research,쓰기와 다듬기,16439,2026-12-23,API,"16,431",PengSida,표시 없음,2026-10-14,연구와 논문 작성 노트의 원본
+Orchestra,Orchestra-Research/AI-Research-SKILLs,쓰기와 다듬기,15398,2026-12-23,API,"15,370",Orchestra,MIT,2026-06-15,"초록 공식, 첫 문장 검사"
+HKUSTDial,HKUSTDial/Supervisor-Skills,쓰기와 다듬기,15435,2026-12-23,API,"약 15,200‡",,CC BY-NC-SA 4.0,2026-12-16,"뜻 보존 교정, 서론 짝짓기"
+no-ai-slop,petergyang/no-ai-slop,쓰기와 다듬기,14381,2026-12-23,API,"약 14,300‡",,MIT,2026-09-01,같은 말을 돌려 쓰지 않기
+figures4papers,ChenLiu-1996/figures4papers,쓰기와 다듬기,13307,2026-12-23,API,"약 13,200‡",,CC BY-NC 4.0,2026-11-22,그래프 스타일
+Master-cai,Master-cai/Research-Paper-Writing-Skills,쓰기와 다듬기,9187,2026-12-23,API,"9,174",PengSida,MIT,2026-06-23,절별 질문과 전개 유형
+PaperBanana,dwzhu-pku/PaperBanana,쓰기와 다듬기,8110,2026-12-23,API,"7,100~8,100‡",,Apache-2.0,2026-12-10,구조도 생성 도구
+avoid-ai-writing,conorbronsdon/avoid-ai-writing,쓰기와 다듬기,6867,2026-12-23,API,"6,783†",,MIT,2026-12-22,AI 문체 신호
+PaperSpine,WUBING2023/PaperSpine,쓰기와 다듬기,6659,2026-12-23,API,"6,614†",,MIT,2026-12-07,참고 논문에서 구조 배우기
+claude-scholar,Galaxy-Dawn/claude-scholar,쓰기와 다듬기,6238,2026-12-23,API,"6,216†",Orchestra,MIT,2026-12-22,통계 단위 확인
+CCFA-Skills,mikubaka88/CCFA-Skills,쓰기와 다듬기,5555,2026-12-23,API,"약 5,500‡",,MIT,2026-12-13,"분량 줄이기, 실험 설계, 재투고"
+MLNLP-writing,MLNLP-World/Paper-Writing-Tips,쓰기와 다듬기,4739,2026-12-23,API,"약 4,700‡",,표시 없음,2026-09-26,LaTeX 표와 수식 습관
+Norman-bury,Norman-bury/research-writing-skill,쓰기와 다듬기,3814,2026-12-23,API,"약 3,800‡",,MIT,2026-12-21,"인용 지우기 검사, 그림만 보기, 문체 신호"
+ZLab-writing,zlab-princeton-internal/writing-guide,쓰기와 다듬기,3411,2026-12-23,API,"약 3,200‡",ZLab,CC BY 4.0,2026-12-19,"갈등 있는 이야기, 결론, 인용"
+Best-Paper-Writing,gulucaptain/Best-Paper-Writing-Skill,쓰기와 다듬기,1950,2026-12-23,API,"약 1,900‡",PengSida,CC BY 4.0,2026-11-26,"갈등 유형, 방법 서술 순서, 수상 논문 통계"
+pedrohcgs,pedrohcgs/claude-code-my-workflow,쓰기와 다듬기,1808,2026-12-23,API,"1,795†",,MIT,2026-11-07,"검사 시험, 인계 메모, 문체 지침, 지적 되짚기"
+ZLab-figure,zlab-princeton-internal/figure-guide,쓰기와 다듬기,1630,2026-12-23,API,"약 1,600‡",ZLab,CC BY 4.0,2026-12-19,그림과 표
+cs-checklist,yzhao062/cs-paper-checklist,쓰기와 다듬기,1637,2026-12-23,API,"약 1,600‡ (2025년 5월)",yzhao062,MIT,2026-05-25,"제출 전 점검표, 부록 · 수치 기준은 개인 조언"
+sciwrite,labarba/sciwrite,쓰기와 다듬기,1258,2026-12-23,API,"1,245†",,CC BY 4.0,2026-11-06,군말과 명사화
+yzy1996,yzy1996/English-Writing,쓰기와 다듬기,1207,2026-12-23,API,"1,207†",,표시 없음,2026-04-17,문구 모음에 대한 의견
+PaperOrchestra,Ar9av/PaperOrchestra,쓰기와 다듬기,852,2026-12-23,API,847†,,MIT,2026-12-15,"문단 구조 점검, 수정 멈추기. 연구진 구현은 [paper-orchestra]"
+WantongC,WantongC/journal-adapt-writing-skill,쓰기와 다듬기,786,2026-12-23,API,786†,,MIT,2026-05-15,목표 학회 글에서 구조 배우기
+WenyuChiou,WenyuChiou/academic-writing-skills,쓰기와 다듬기,831,2026-12-23,API,776†,,MIT,2026-12-22,용어와 관련 연구 묶기
+agent-style,yzhao062/agent-style,쓰기와 다듬기,766,2026-12-23,API,765‡,yzhao062,"CC BY 4.0, MIT",2026-11-13,문장 규칙
+claesbackman,claesbackman/AI-research-feedback,쓰기와 다듬기,707,2026-12-23,API,705‡,,MIT,2026-12-21,"지적 묶기, 가까운 논문 비교"
+alfonso0512,alfonso0512/research-writing-skill,쓰기와 다듬기,615,2026-12-23,API,610†,Leey21,MIT,2026-07-15,"프롬프트 30개 가운데 초록, 서론, 공백, 약어"
+lingzhi227,lingzhi227/agent-research-skills,쓰기와 다듬기,506,2026-12-23,API,502†,,표시 없음,2026-02-26,의사코드. 저장소 17곳을 모아 만들었다
+skill-deslop,stephenturner/skill-deslop,쓰기와 다듬기,461,2026-12-23,API,460†,stop-slop,MIT,2026-03-18,방법 절의 수동태
+posterly,Chenruishuo/posterly,쓰기와 다듬기,456,2026-12-23,API,454‡,,AGPL-3.0,2026-12-20,포스터와 논문 대조
+beamer-skill,Noi1r/beamer-skill,쓰기와 다듬기,394,2026-12-23,API,390†,,MIT,2026-08-12,예비 슬라이드
+PaperFit,OpenRaiser/PaperFit,쓰기와 다듬기,333,2026-12-23,API,332†,,MIT,2026-11-04,쪽 배치 고치는 순서
+ZLab-check,zlab-princeton-internal/ai-paper-checking,쓰기와 다듬기,325,2026-12-23,API,307‡,ZLab,MIT,2026-05-11,"검색 문자열, 참고문헌 확인"
+latex-paper-skills,yunshenwuchuxun/latex-paper-skills,쓰기와 다듬기,286,2026-12-23,API,286†,,MIT,2026-10-14,결과 대기 표시
+andrehuang,andrehuang/academic-writing-agents,쓰기와 다듬기,266,2026-12-23,API,266,,MIT,2026-03-28,"기호, 말투, 그림 규칙 30가지"
+SyntaxSmith,SyntaxSmith/nature-writing-skill,쓰기와 다듬기,205,2026-12-23,API,204†,,표시 없음,2026-04-27,"Figure 1의 역할, 본문에 둘 실험 고르기"
+codex-paper-skills,moonlarry/codex-paper-skills,쓰기와 다듬기,189,2026-12-23,API,188†,"ARIS, Leey21",표시 없음,2026-08-01,아이디어 심사 질문
+Calix-L,Calix-L/awesome-latex-skills,쓰기와 다듬기,186,2026-12-23,API,185†,,MIT,2026-10-08,교정 강도
+voidful,voidful/academic-skills,쓰기와 다듬기,154,2026-12-23,API,154†,,MIT,2026-12-20,"결과 해석, 30초 확인"
+heilmeier,RealZYZhang/paper-reader-heilmeier,쓰기와 다듬기,94,2026-12-23,API,93†,,MIT,2026-04-19,정독 질문
+jin-s13,jin-s13/ai-research-writing-skill,쓰기와 다듬기,81,2026-12-23,API,77‡,PengSida,MIT,2026-10-19,주장과 증거 표
+rstack,sunnnybala/Rstack,쓰기와 다듬기,71,2026-12-23,API,71†,,MIT,2026-04-06,가까운 논문과의 관계 나누기
+JakobThumm,JakobThumm/proofreading,쓰기와 다듬기,52,2026-12-23,API,52†,,MIT,2026-04-23,기호와 구조 점검 목록
+gen-pseudocode,HuiyuLi-2000/gen-pseudocode-skill,쓰기와 다듬기,34,2026-12-23,API,35†,,MIT,2026-05-12,의사코드
+dengzhe-hou,dengzhe-hou/Research-Writing-Prompts,쓰기와 다듬기,41,2026-12-23,API,34‡,Leey21,CC BY 4.0,2026-12-01,"관련 연구, 제목, 구조도. 출처를 밝힌 개작이 많다"
+lambenthan,fishball0703/paper-discipline-skills,쓰기와 다듬기,21,2026-12-23,API,21†,,MIT,2026-05-15,말로 받은 의견 옮기기 (현재 소유자 fishball0703)
+research-agora,rpatrik96/research-agora,쓰기와 다듬기,21,2026-12-23,API,21†,,MIT,2026-08-21,"문단 진단, 설정값 뽑기"
+chgagne,chgagne/claude-skills-research,쓰기와 다듬기,8,2026-12-23,API,4‡,,MIT,2026-12-15,"빠진 논문 찾기, 기준선 학습량, 증명 검사"
+CCF-A-Skills,kay-kuo/CCF-A-Skills,쓰기와 다듬기,3,2026-12-23,API,1‡,,MIT,2026-06-03,"절 구성, 주장 세기"
+papermate,smahmuddz/papermate-claude-skill,쓰기와 다듬기,1,2026-12-23,API,0‡,,MIT,2026-10-05,새로움 비교표
+Science-Skill,OIerYangJZ/Science-Skill,쓰기와 다듬기,10,2026-12-23,API,0‡,,MIT,2026-11-04,"새로움 검색, 방어적인 문장, 코드 대조, 포스터"
+HiccupRL,HiccupRL/cs-paper-writing-skill,쓰기와 다듬기,0,2026-12-23,API,0‡,PengSida,MIT,2026-12-01,"절별 규칙, 뜻 점검, 추가 실험 순위"
+Hermes,NousResearch/hermes-agent,쓰기와 다듬기,275588,2026-12-23,API,27.5만‡ (에이전트 전체의 값),Orchestra,MIT,2026-12-22,"PDF 점검, 익명성 목록"
+arnokamphuis,arnokamphuis/research_prompting,쓰기와 다듬기,3,2026-12-23,API,미확인,,표시 없음,2025-11-26,"학회판으로 줄이기, 인용 감사"
+Kiteflyingee,Kiteflyingee/academic_prompts,쓰기와 다듬기,1030,2026-12-23,API,미확인,gpt_academic,표시 없음,2026-01-18,gpt_academic 프롬프트를 모은 정리본
+TobiasLee,TobiasLee/Rebuttal-Skill,심사와 rebuttal,536,2026-12-23,API,503‡,,표시 없음,2026-08-20,"의심 추정, 전망 판단"
+MLNLP-rebuttal,MLNLP-World/Paper-Rebuttal-Tips,심사와 rebuttal,470,2026-12-23,API,438‡,,표시 없음,2026-10-06,우려 28가지
+xiongqi123123,xiongqi123123/awesome-rebuttal,심사와 rebuttal,1,2026-12-23,API,309‡,,MIT,2026-06-13,"실험 순위, 약속 점검 · 수치 차이가 커 동일 이력 여부 미확인"
+jam-cc,jam-cc/paper-review.skill,심사와 rebuttal,24,2026-12-23,API,17‡,,MIT,2026-09-10,흠 채우기 금지
+Best-Paper-Review,gulucaptain/Best-Paper-Review-Skill,심사와 rebuttal,76,2026-12-23,API,10‡,,MIT,2026-11-02,"저자 변호, 핵심 주장 영향"
+yuangao-tum,yuangao-tum/rebuttal-skills,심사와 rebuttal,6,2026-12-23,API,6‡,,MIT,2026-07-17,"[Parikh, Batra, Lee의 글](https://deviparikh.medium.com/how-we-write-rebuttals-dc84742fece1)과 MLNLP 팁의 영어 정리"
+SuDIS-ZJU,SuDIS-ZJU/sudis-rebuttal-with-me,심사와 rebuttal,6,2026-12-23,API,5‡,,Apache-2.0,2026-07-26,심사위원 구분
+Jurio0304,Jurio0304/Rebuttal-Skills,심사와 rebuttal,89,2026-12-23,API,4‡,,MIT,2026-12-22,"단계별 지침, ICLR 2027 관찰"
+Shyandram,Shyandram/cvml-paper-reviewer.skill,심사와 rebuttal,2,2026-12-23,API,2‡,,표시 없음,2026-11-10,채택률로 점수 추정. 이 판의 D5에서는 제외
+jiajunsun68,jiajunsun68/iclr-rebuttal-skill,심사와 rebuttal,4,2026-12-23,API,1‡,,MIT,2026-11-09,"의도 추정, 문체"
+doyoung-shin,doyoung-shin/paper-review-skill,심사와 rebuttal,0,2026-12-23,API,0‡,,MIT,2026-12-07,"오독 판정, 대조 답변"
+Henryhe09,Henryhe09/Review2Rebuttal,심사와 rebuttal,34,2026-12-23,API,미확인,,표시 없음,2026-03-25,의견 쪼개기
