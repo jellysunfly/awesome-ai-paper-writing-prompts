@@ -1,0 +1,20 @@
+# Keep unpublished papers, reviews, credentials and raw data outside this project.
+.env
+.env.*
+*.pem
+*.key
+*.pdf
+*.tex
+*.bib
+*.log
+*.zip
+private/
+drafts/
+reviews/
+results/
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+Thumbs.db
+paper_prompt_sources.csv
