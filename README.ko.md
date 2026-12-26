@@ -6,6 +6,8 @@ CVPR · ICCV · AAAI · NeurIPS · ICLR · ICML 원고를 준비할 때 근거�
 
 **[Claude Code·Codex CLI 스킬 설치와 사용](#스킬-설치와-사용)** · [프롬프트 직접 복사](#프롬프트-직접-복사) · [학회별 AI 규정](paper-writing-ko/references/PROMPTS.md#학회별-ai-사용-규정) · [출처별 반응 수](paper-writing-ko/references/PROMPTS.md#출처) · [활용·업데이트 방법](GUIDE.md)
 
+**[작업별 추천 모델](#chatgpt-작업별-추천-모델)** · [근거 논문과 결과](#연구에서-측정한-결과)
+
 ## 지금 필요한 작업 고르기
 
 | 지금 가진 자료 | 추천 순서 | 결과 |
@@ -111,6 +113,53 @@ python3 tools/export_catalog.py
 `--lang`을 생략하면 기존처럼 한국어로 출력합니다. 마지막 명령은 출처와 반응 수를 필터링할 수 있는 CSV를 `sources/catalog.csv`에 만듭니다.
 
 D4처럼 두 단계로 구성된 항목은 `python3 tools/manage.py prompt D4 --lang ko --block 2`로 두 번째 블록을 출력하고 해당 항목의 안내에 따라 사용하세요. [다른 시험 사례](examples/CHECKS.md)도 제공합니다.
+
+## ChatGPT 작업별 추천 모델
+
+**실무 추천 · 2026-12-26**
+
+원고 전체를 다룰 때는 **GPT-6.3 Astra의 High**, 문장을 다듬을 때는 **GPT-6.2 Sol의 Medium**으로 시작해 보세요. 여러 자료를 대조할 때는 Astra를, 범위가 좁고 빠른 교정이 필요할 때는 Sol을 권합니다. [아래 연구](#연구에서-측정한-결과)는 이 설정을 직접 비교하거나 이 저장소의 프롬프트를 시험하지 않았습니다.
+
+| 작업 | 추천 모델 | 추론 수준 | 프롬프트 |
+|---|---|---|---|
+| 아이디어와 신규성 검토 | GPT-6.3 Astra | Extra High | [A5](paper-writing-ko/references/PROMPTS.md#a5-아이디어-심사) · [A6](paper-writing-ko/references/PROMPTS.md#a6-새로움-확인) |
+| 실험 설계와 비교 조건 점검 | GPT-6.3 Astra | Extra High | [A3](paper-writing-ko/references/PROMPTS.md#a3-실험-계획-점검) · [A10](paper-writing-ko/references/PROMPTS.md#a10-비교-실험과-체크포인트-선택-근거) |
+| 주장 정리와 논문 구성 | GPT-6.3 Astra | High | [A1](paper-writing-ko/references/PROMPTS.md#a1-이야기-뼈대와-주장-표) · [A8](paper-writing-ko/references/PROMPTS.md#a8-개요와-쪽수-배분) |
+| 초록과 서론 작성 | GPT-6.3 Astra | High | [B2](paper-writing-ko/references/PROMPTS.md#b2-초록) · [B3](paper-writing-ko/references/PROMPTS.md#b3-서론) |
+| 관련 연구 작성 | GPT-6.3 Astra | High | [B4](paper-writing-ko/references/PROMPTS.md#b4-관련-연구) |
+| 방법론 작성과 수식·증명 검토 | GPT-6.3 Astra | Extra High | [B5](paper-writing-ko/references/PROMPTS.md#b5-방법) · [D11](paper-writing-ko/references/PROMPTS.md#d11-증명-검사) |
+| 한국어 초안의 영어 번역 | GPT-6.2 Sol | Medium | [C1](paper-writing-ko/references/PROMPTS.md#c1-한국어-초안을-영어로) |
+| 영문 교정과 모호한 표현 확인 | GPT-6.2 Sol | Medium | [C2](paper-writing-ko/references/PROMPTS.md#c2-영어-다듬기) · [C8](paper-writing-ko/references/PROMPTS.md#c8-문법-오류와-학회-규정-구분) |
+| 실험 결과와 강건성 분석 | GPT-6.3 Astra | Extra High | [B6](paper-writing-ko/references/PROMPTS.md#b6-실험-분석) · [D12](paper-writing-ko/references/PROMPTS.md#d12-열화-조건의-절대-성능과-하락폭) |
+| 내 원고의 모의 심사 | GPT-6.3 Astra | 가능한 최고 단계 (지원 시 Pro) | [D5](paper-writing-ko/references/PROMPTS.md#d5-모의-심사) · [D6](paper-writing-ko/references/PROMPTS.md#d6-가장-센-거절-논거) |
+| 수치·인용·주장 검증 | GPT-6.3 Astra | Extra High | [D3](paper-writing-ko/references/PROMPTS.md#d3-수치와-주장-감사) · [D4](paper-writing-ko/references/PROMPTS.md#d4-인용-감사) · [D13](paper-writing-ko/references/PROMPTS.md#d13-초록과-결론에서-넓어진-주장-찾기) |
+| 반박 근거 선별과 답변 작성 | GPT-6.3 Astra | Extra High | [E1](paper-writing-ko/references/PROMPTS.md#e1-리뷰-분석) · [E9](paper-writing-ko/references/PROMPTS.md#e9-답변에-넣을-수-있는-근거-선별) · [E2](paper-writing-ko/references/PROMPTS.md#e2-rebuttal-쓰기) |
+
+### 모델과 추론 단계 선택
+
+[OpenAI 모델 선택 안내](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)와 [릴리스 노트](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)에 따르면 요금제와 워크스페이스에 따라 선택지가 다릅니다. 기본 슬라이더를 움직이면 모델도 바뀔 수 있으니 모델을 이름으로 선택한 뒤 추론 단계를 확인하세요. Chat과 Work 탭이 분리된 화면에서는 Work에서 GPT-6.3 Astra를 찾을 수 있습니다. ChatGPT Pro 통합 화면에서 기본 슬라이더의 **Pro**는 GPT-6.3 Astra의 최고 추론 단계입니다. 별도 Chat 탭의 **6 Pro**는 GPT-6 Pro 모델입니다. 추천 단계가 없으면 선택한 모델에서 가장 가까운 단계를 사용하세요.
+
+### 모델별 사용 시 주의사항
+
+- **GPT-6.3 Astra** — 결과표와 실험 조건, 원문 발췌를 함께 주고 지적마다 근거가 되는 표의 행이나 수식 번호를 요청하세요. 모의 심사는 새 대화에서 진행하고, 원고를 고치기 전에 문제점만 먼저 받으세요. 인용은 원논문과 대조하고 모의 점수를 채택 확률로 해석하지 마세요.
+- **GPT-6.2 Sol** — 번역과 교정에는 용어집을 주고 원래 주장의 강도를 유지하도록 요청하세요. 수치, 단위, 부정 표현, LaTeX과 인용 키를 원문과 대조하세요. 상대 변화율 2%와 절대 차이 2%p처럼 단위가 모호하면 저자에게 먼저 묻도록 하세요.
+
+원고 작성이나 번역 전에 [해당 연도와 트랙의 학회 규정](paper-writing-ko/references/PROMPTS.md#학회별-ai-사용-규정)을 확인하고, 공유 권한이 있는 자료만 사용하세요.
+
+## 연구에서 측정한 결과
+
+**연구 결과 · 2026-12-26 확인**
+
+아래 수치는 각 연구가 시험한 모델 버전과 조건에 한정됩니다. 같은 AI 학회 원고에서 GPT-6.3 Astra와 GPT-6.2 Sol을 위의 추천 추론 단계로 직접 비교한 독립 연구는 찾지 못했습니다.
+
+| 근거 논문과 실험 조건 | 연구에서 보고한 결과 | 해석 범위 |
+|---|---|---|
+| **논문 작성** · Miyai 외, [PaperRecon](https://arxiv.org/abs/2604.01128), ICLR 2027, v2, 표 4. 제공된 자료로 Codex가 논문 72편을 재구성했습니다. | GPT-5.6-terra에 더 자세한 연구 개요를 주자 내용 반영 점수는 5점 만점에 **3.54점에서 3.71점**으로 올랐고, 원문과 모순되는 주장은 편당 **1.9개에서 1.5개**로 줄었습니다. | 같은 모델에 주는 개요를 바꾼 실험이며 재구성한 원고를 자동 평가했습니다. |
+| **문장 교정** · Liao 외, [Defensive Writing in GPT Models](https://arxiv.org/abs/2610.11355), 사전공개 논문, v2, 표 2. 컴퓨터과학 논문 20편에서 77개 문단을 추출했습니다. | 첫 수정에서 GPT-6-astra가 원문 주장을 명시적으로 철회한 비율은 교정만 할 때 **0.2%**, 자체 심사 후 수정할 때 **25.3%**였습니다. GPT-5.6-sol은 각각 **0.2%**, **18.3%**였습니다. | LLM이 원래 주장의 변화를 분류했습니다. 이 비율은 주장 철회 빈도를 나타내며 사실 오류율과는 구별됩니다. |
+| **오류 검출** · Zubeldia 외, [Auditing AI peer reviewers](https://arxiv.org/abs/2611.17052), NeurIPS 2026, v1, 표 2. 머신러닝 사전공개 논문 15편에 오류 180개를 삽입했습니다. | GPT-5.5의 검출률은 한 문장 지시에서 **63.9%**, 상세 지시에서 **81.1%**였습니다. 상세 지시에서 인용 오류는 **57.8%**, 수치 오류와 수학 오류는 각각 **91.1%**를 검출했습니다. | 의도적으로 넣은 오류를 얼마나 찾았는지 측정했습니다. 모델이 지적한 문제 중 실제 오류의 비율은 이 수치로 알 수 없습니다. |
+| **모의 심사 점수** · Yang 외, [Can We Believe AI Peer Review?](https://arxiv.org/abs/2610.19339), 사전공개 논문, §4.1, 표 1. ICLR 2025·2026 공개 투고작 200편을 모델별로 편당 10회 채점했습니다. | 인간 심사 점수와의 Spearman 순위상관계수는 GPT-6-Sol **0.409**, GPT-5.6-Sol **0.378**, GPT-6-Luna **0.346**이었습니다. 실제 채택 여부에 대한 AUROC는 같은 순서로 0.7138, 0.7134, 0.6484였습니다. | 두 지표는 여러 논문을 대상으로 측정한 값입니다. 개별 논문의 채택 확률은 알 수 없습니다. |
+
+4일마다 모델 제공 여부, 작업별 추천, 주의사항과 근거 논문을 함께 점검합니다. 실질적인 변경이 있을 때 두 언어판에 함께 반영합니다.
 
 ## 자료와 출처
 

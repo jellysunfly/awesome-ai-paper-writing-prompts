@@ -6,6 +6,8 @@
 
 **[Install and use skills in Claude Code or Codex CLI](#install-and-use-skills)** · [Copy prompts manually](#copy-prompts-manually)
 
+**[Model recommendations](#chatgpt-model-recommendations)** · [Research findings](#what-the-studies-measured)
+
 ## Pick a task
 
 | What you have | Start here | What to check |
@@ -111,6 +113,53 @@ python3 tools/manage.py prompt D12 --lang ko
 ```
 
 Omitting `--lang` keeps the original Korean default. For a second block, use `python3 tools/manage.py prompt D4 --lang en --block 2` and follow the instructions in D4.
+
+## ChatGPT model recommendations
+
+**Practical recommendations · 2026-12-26**
+
+Start with **GPT-6.3 Astra on High** for a full draft and **GPT-6.2 Sol on Medium** for a language edit. We favor Astra for comparing several sources and Sol for quick edits with a narrow scope. The [studies below](#what-the-studies-measured) did not compare these settings or test our prompts.
+
+| Task | Suggested model | Reasoning level | Prompts |
+|---|---|---|---|
+| Screen ideas and check novelty | GPT-6.3 Astra | Extra High | [A5](paper-writing-en/references/PROMPTS.md#a5-screen-a-research-idea) · [A6](paper-writing-en/references/PROMPTS.md#a6-test-a-novelty-claim) |
+| Design experiments and compare baselines | GPT-6.3 Astra | Extra High | [A3](paper-writing-en/references/PROMPTS.md#a3-audit-the-experiment-plan) · [A10](paper-writing-en/references/PROMPTS.md#a10-check-baseline-comparisons-and-checkpoint-selection) |
+| Organize claims and outline the paper | GPT-6.3 Astra | High | [A1](paper-writing-en/references/PROMPTS.md#a1-build-the-argument-and-claim-table) · [A8](paper-writing-en/references/PROMPTS.md#a8-outline-the-paper-and-budget-pages) |
+| Draft the abstract and introduction | GPT-6.3 Astra | High | [B2](paper-writing-en/references/PROMPTS.md#b2-draft-the-abstract) · [B3](paper-writing-en/references/PROMPTS.md#b3-write-the-introduction) |
+| Synthesize related work | GPT-6.3 Astra | High | [B4](paper-writing-en/references/PROMPTS.md#b4-synthesize-related-work) |
+| Check methods, equations and proofs | GPT-6.3 Astra | Extra High | [B5](paper-writing-en/references/PROMPTS.md#b5-write-or-review-the-method-section) · [D11](paper-writing-en/references/PROMPTS.md#d11-check-proofs) |
+| Translate Korean into English | GPT-6.2 Sol | Medium | [C1](paper-writing-en/references/PROMPTS.md#c1-translate-a-korean-draft-into-english) |
+| Polish English and flag ambiguities | GPT-6.2 Sol | Medium | [C2](paper-writing-en/references/PROMPTS.md#c2-polish-english-prose) · [C8](paper-writing-en/references/PROMPTS.md#c8-separate-grammar-errors-from-venue-requirements) |
+| Interpret results and robustness | GPT-6.3 Astra | Extra High | [B6](paper-writing-en/references/PROMPTS.md#b6-analyze-experimental-results) · [D12](paper-writing-en/references/PROMPTS.md#d12-compare-accuracy-under-corruption-and-the-drop-from-clean-accuracy) |
+| Run a mock review of your own paper | GPT-6.3 Astra | Highest available (Pro where offered) | [D5](paper-writing-en/references/PROMPTS.md#d5-run-a-mock-peer-review) · [D6](paper-writing-en/references/PROMPTS.md#d6-test-the-strongest-case-for-rejection) |
+| Audit numbers, citations and claims | GPT-6.3 Astra | Extra High | [D3](paper-writing-en/references/PROMPTS.md#d3-audit-numbers-and-comparative-claims) · [D4](paper-writing-en/references/PROMPTS.md#d4-audit-citations-and-find-missing-references) · [D13](paper-writing-en/references/PROMPTS.md#d13-find-overclaims-in-the-abstract-and-conclusion) |
+| Plan and draft a rebuttal | GPT-6.3 Astra | Extra High | [E1](paper-writing-en/references/PROMPTS.md#e1-analyze-the-reviews) · [E9](paper-writing-en/references/PROMPTS.md#e9-check-which-evidence-the-rebuttal-may-include) · [E2](paper-writing-en/references/PROMPTS.md#e2-write-a-rebuttal) |
+
+### How to choose a setting
+
+According to the [OpenAI model guide](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt) and [release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), options vary by plan and workspace. Select the model by name, then check the reasoning level. Moving the default slider can switch models. With separate Chat and Work tabs, look for GPT-6.3 Astra in Work. In the combined picker on ChatGPT Pro, the Default slider’s **Pro** level selects GPT-6.3 Astra at its highest effort. **6 Pro** in a separate Chat tab selects GPT-6 Pro. If a suggested level is missing, use the closest one offered for your model.
+
+### Practical cautions by model
+
+- **GPT-6.3 Astra** — Give it the relevant tables, protocol and source passages. Ask for the exact row or equation behind each concern. For a mock review, start a fresh chat and request a diagnosis before any rewrite. Check citations against the original papers and avoid treating a mock score as an acceptance probability.
+- **GPT-6.2 Sol** — For translation or polishing, supply a glossary and ask for edits that preserve claim strength. Compare numbers, units, negations, LaTeX and citation keys with the original. If the text leaves a unit ambiguous, have the model ask whether the author means a relative change of 2% or an absolute gain of 2 percentage points.
+
+Before drafting or translating, check the [venue rules for your year and track](paper-writing-en/references/PROMPTS.md#venue-policies). Use only material you have permission to share.
+
+## What the studies measured
+
+**Research findings · checked 2026-12-26**
+
+The results below apply to the named model versions and test conditions. We found no independent head-to-head test of GPT-6.3 Astra and GPT-6.2 Sol on the same AI conference manuscripts at the recommended reasoning levels.
+
+| Study and setting | Reported result | Limit of the comparison |
+|---|---|---|
+| **Writing** · Miyai et al., [PaperRecon](https://arxiv.org/abs/2604.01128), ICLR 2027, v2, Table 4. Codex reconstructed 72 papers from supplied materials. | With a more detailed research overview, GPT-5.6-terra’s content coverage rose from **3.54 to 3.71** on a 5-point scale. Contradictory claims fell from **1.9 to 1.5** per paper. | This comparison varied the input brief for a fixed model. Scores came from automated evaluation of reconstructed papers. |
+| **Editing** · Liao et al., [Defensive Writing in GPT Models](https://arxiv.org/abs/2610.11355), preprint, v2, Table 2. The authors sampled 77 paragraphs from 20 computer science papers. | After one pass, GPT-6-astra explicitly retracted **0.2%** of original claims when polishing alone and **25.3%** when asked to review the paragraph before revising it. GPT-5.6-sol recorded **0.2%** and **18.3%**, respectively. | An LLM classified changes to the authors’ claims. A retraction alone does not establish a factual error. |
+| **Error detection** · Zubeldia et al., [Auditing AI peer reviewers](https://arxiv.org/abs/2611.17052), NeurIPS 2026, v1, Table 2. The authors inserted 180 errors into 15 ML preprints. | GPT-5.5 detected **63.9%** with a one-sentence prompt and **81.1%** with detailed instructions. With those instructions it caught **57.8%** of citation errors and **91.1%** each of numerical and mathematical errors. | These are detection rates for deliberately inserted errors. They do not measure how often a flagged issue is valid. |
+| **Mock scores** · Yang et al., [Can We Believe AI Peer Review?](https://arxiv.org/abs/2610.19339), preprint, §4.1, Table 1. Each model scored 200 public submissions to ICLR 2025 and 2026, 10 times per paper. | Spearman correlation with human scores was **0.409** for GPT-6-Sol, **0.378** for GPT-5.6-Sol and **0.346** for GPT-6-Luna. Acceptance AUROCs in the same order were 0.7138, 0.7134 and 0.6484. | Both metrics describe performance across papers. Neither estimates the acceptance probability of an individual manuscript. |
+
+We check model availability, task recommendations, cautions and the cited studies every four days. We publish substantive changes in both languages together.
 
 ## Sources and checks
 
