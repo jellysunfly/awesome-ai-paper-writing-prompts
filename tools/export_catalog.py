@@ -26,6 +26,10 @@ def export(path):
             stars = r["stars"]
             num = round(float(stars[:-1])*{"k":1000,"M":1000000}[stars[-1]]) if stars.endswith(("k","M")) else stars
             row=["GitHub",key,r["repo"],r["category"],url,linked,r["use"],stars,num,"","",r["checked_kst"],r["via"],r["original_stars"],r["license"],r["family"],""]
+        elif urlparse(url).hostname == "arxiv.org":
+            line = next(s for s in doc.splitlines() if s.startswith(f"| [{key}] "))
+            _, who, version, license_name, note, observed_on = [s.strip() for s in line.strip('|').split('|')]
+            row = ["논문", key, who, "연구 원문", url, linked, note, "", "", "", "", observed_on, version, "", license_name, "", ""]
         elif "reddit.com/" in url:
             line=next(s for s in doc.splitlines() if s.startswith(f"| [{key}] "))
             when,who,vote,kind,topic,observed_on=[s.strip() for s in line.strip('|').split('|')]

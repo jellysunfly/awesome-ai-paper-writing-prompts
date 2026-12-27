@@ -32,6 +32,17 @@ On 2026-12-23, English checks used P0 with the task text. Cases 4, 7 and 8 were 
 | 7 | Correct unit | Both editions left the statement unchanged. |
 | 8 | Permitted evidence | Both editions retained Table 3, excluded the new measurement and video, and flagged unknown rules. |
 
+## Paired differences and changed results
+
+On 2026-12-27 we manually applied P0 with B6 and D15 in diagnosis mode in both languages to the fictional inputs below. We separately verified the arithmetic and inequalities in Python. This was a walkthrough without independent model comparisons or automated response grading.
+
+| Case | Input | Observed |
+|---|---|---|
+| 9 · B6 | Three independent equally weighted pairs (1, 2, 3) under matched conditions. Accuracy A=(80,80,80)%, B=(86,79,78)%. Claim that B retains its mean advantage after any single omission. | B−A mean +1 pp, median −1 pp. The means range from −1.5 to +2.5 pp. Only omitting pair 1 reverses the sign. Reject the claim and retain all three pairs. |
+| 10 · B6 | Case 9 with B=(81,82,83)%. | Mean and median +2 pp. Range +1.5 to +2.5 pp, no reversal. No inference about confidence intervals or significance. |
+| 11 · D15 | Table 1 reports correct counts A=(80,80), B=(83,82) on the same 100 examples per condition. Rerun r2 changes B’s second count to 80. The abstract says “B won in both conditions.” The appendix describes 82 classes in another dataset. | Update the second count in Table 1. The second condition is tied, so narrow the abstract’s win to the first. Keep the appendix. |
+| 12 · D15 | Case 11 with r2 giving 81 instead. | Update only the second count in Table 1. Both 83>80 and 81>80 hold. Keep the abstract and appendix. |
+
 ## Recording future checks
 
 Include an erroneous input and a valid control. Record the date, prompt ID and revision, language, model and settings when known, case, detected issues, false alarms, omissions and decision to keep or revise.

@@ -498,7 +498,7 @@ Materials: {method description, equations, code}
 ### B6. Analyze experimental results
 
 - **Use when** you have the results table.
-- **Sources** Overlap 30 (claim strength), 23 (number of runs and variability), and 7 (leading with the finding). [claude-scholar] checks the unit of analysis first. [Norman-bury] distinguishes percentage points from relative percentages. [andrehuang] uses different wording for observations and proposed explanations.
+- **Sources** Overlap 30 (claim strength), 23 (number of runs and variability), and 7 (leading with the finding). [claude-scholar] checks the unit of analysis first. [Norman-bury] distinguishes percentage points from relative percentages. [andrehuang] uses different wording for observations and proposed explanations. The paired sensitivity check draws on the [results analysis guide](https://github.com/voidful/academic-skills/blob/56e9cc061a01c00dd8af5caddf54c3ed2e135160/result-analysis/SKILL.md) by [voidful].
 
 ```text
 Use the table to write up the experimental results. Build each paragraph around a claim and use the numbers as evidence.
@@ -509,15 +509,21 @@ Before writing, check the following.
 - Is the unit of analysis appropriate (patient, image, or random seed)?
 - Are absolute differences in percentage points clearly distinguished from relative changes in percent? Show the formula for any difference you calculate.
 
+For an equally weighted mean of paired differences
+- Verify that A and B correspond within each independent unit. If only means are available, pairing is unclear, or fewer than 2 complete pairs are available, mark sensitivity unchecked and list the missing inputs. Never silently drop unmatched units.
+- Compute d = B − A for each pair. Report the full mean and median and the minimum and maximum means after omitting one pair at a time, all in the same units.
+- Using unrounded values, list omitted IDs that reverse the sign of the full mean separately from those yielding zero. If the full mean is zero, state that there is no reference direction.
+- Retain all pairs in the main result. The range describes sensitivity only. Do not interpret it as a confidence interval or a significance test.
+
 Paragraph structure
 1. Open with what the experiment establishes.
 2. Point to the supporting table or figure and highlight 1–2 key differences. Leave the other numbers in the table.
 3. Explain which design choice might account for the result. State the explanation directly if an ablation supports it. Otherwise, use "we hypothesize".
-4. Identify conditions where our method tied or lost. Explain why and how those results limit the claim.
+4. Identify conditions where our method tied or lost and how they limit the claim. If the evidence does not explain why, leave the cause unknown.
 
 For each paragraph, identify the claim it supports in the A1 claim table. If it supports none, recommend moving it to the appendix.
 
-Table: {}   Setup: {data, number of runs, budget}   Claim table: {}
+Table: {}   Setup: {data, number of runs, budget}   Claim table: {}   Paired data if applicable: {ID, A, B, units}
 ```
 
 ### B7. Review figures, tables, and captions
@@ -1305,7 +1311,7 @@ Input: {files and versions, change history, PDFs, logs, official author guidelin
 ### D15. Build a table to trace and recalculate reported numbers
 
 - **Use when** you have checked the numbers in the text and tables and want to repeat those checks after rerunning experiments or revising the paper.
-- **Sources** The sample count checks and verification records in the [numerical verification guide](https://github.com/dariia-m/my_claude_skills/blob/9dd2c8a7db4a515937a7bec80228b4f3dcdd383a/paper_verification/SKILL.md) by [dariia-m] inspired this table. We designed the format below for ML experiments.
+- **Sources** The sample count checks and verification records in the [numerical verification guide](https://github.com/dariia-m/my_claude_skills/blob/9dd2c8a7db4a515937a7bec80228b4f3dcdd383a/paper_verification/SKILL.md) by [dariia-m] inspired this table. We designed the format below for ML experiments. [EditPropBench] §5.1 motivated checking statements whose meaning depends on a changed value.
 
 ```text
 Build a table that lets me recheck each number in the manuscript later using the same criteria.
@@ -1320,9 +1326,13 @@ Read only the supplied materials. Do not edit files, run programs, or guess miss
 5. Mark each ID as match, mismatch, or unchecked. Judge arithmetic, comparability, and experimental reproduction separately.
    If the arithmetic is correct but denominators differ, state "Arithmetic matches / Same-sample comparison on hold."
 6. If I identify a changed file or run ID, return the sentences, tables, and figures to recheck, along with the formulas needed to verify them.
+7. Compare the old and new values and conditions. Check rankings, superiority and threshold claims even when they omit the number.
+   For example, "wins in every condition" fails if any gain is zero or negative on a higher-is-better metric.
+   Preserve independent facts from other experiments even if they share the same number. Defer judgment when evidence is missing.
+   For changes, add a separate list with result ID | location and quotation | dependency | revise / keep / defer | reason and minimum action.
 
 Output: ID | Manuscript location | Source path, key, and run | Denominator and aggregation formula | Displayed value | Recalculated value | Verdict | Remaining checks
-Manuscript: {}   Tables: {}   Results files and configurations: {}   Changes: {}
+Manuscript: {}   Tables: {}   Results files and configurations: {}   Changes: {old value, new value, conditions or run ID}
 ```
 
 ## E. After submission
@@ -1712,10 +1722,12 @@ These notes summarize the [policy record in the Korean edition](../../paper-writ
 |---|---|---|
 | CVPR 2027 | Include an LLM Usage Statement before the references, even for non-use. Record proofreading. Check the one-page anonymous rebuttal rules, external link prohibition and guidance on new results. | [Author guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines) |
 | ICCV 2027 | The author AI policy was unverified in this snapshot. Keep a usage log and check the venue directly. | [Conference](https://iccv.thecvf.com/Conferences/2027) |
-| AAAI-27 | Wording varies by stage. Distinguish proofreading of author-written prose from generated text. Verify translation and camera-ready restrictions with the organizers. Some policy wording in the record came from indexed excerpts. | [Call](https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/) · [Author policy](https://aaai.org/conference/aaai/aaai-27/policies-aaai-27-authors/) · [Presentation and final version](https://aaai.org/conference/aaai/aaai-27/policies-for-aaai-27-authors/) · [Publication policy](https://aaai.org/aaai-publications/aaai-publication-policies-guidelines/) |
+| AAAI-27 | Wording varies by stage. Distinguish proofreading of author-written prose from generated text. Verify translation and camera-ready restrictions with the organizers. We verified the presentation and final-version text directly on 2026-12-27. The publication policy record still relies on an earlier indexed excerpt. | [Call](https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/) · [Author policy](https://aaai.org/conference/aaai/aaai-27/policies-aaai-27-authors/) · [Presentation and final version](https://aaai.org/conference/aaai/aaai-27/policies-for-aaai-27-authors/) · [Publication policy](https://aaai.org/aaai-publications/aaai-publication-policies-guidelines/) |
 | NeurIPS 2026 | Check item 16 for substantive or nonstandard LLM use in the main track. Routine writing assistance that leaves the scientific method and rigor intact is treated separately. Position papers have separate rules. | [Handbook](https://neurips.cc/Conferences/2026/MainTrackHandbook) · [Checklist](https://neurips.cc/public/guides/PaperChecklist) · [Position papers](https://blog.neurips.cc/2026/06/02/ai-generated-papers-in-the-neurips-2026-position-paper-track/) |
 | ICLR 2027 | Include the AI use statement and complete the form. Check mandatory disclosure for translation, scientific reasoning and experimental work. Distinguish the revised manuscript page limit from response limits. | [Guidelines](https://iclr.cc/Conferences/2027/AuthorGuidelines) · [AI use](https://iclr.cc/Conferences/2027/AIPolicyForAuthors) |
 | ICML 2027 | Include the unnumbered AI Disclosure Statement. Record substantive translation, drafting and research assistance with verification steps. The author feedback period does not allow a revised manuscript. | [Instructions](https://icml.cc/Conferences/2027/AuthorInstructions) · [AI policy](https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors) |
+
+**Rebuttal details checked on 2026-12-27** · The NeurIPS 2026 main track handbook allows 10,000 characters per review and no additional files. New results may clarify questions, but decisions rest on the original submission. Keep links out of rebuttals. Only if reviewers request code may authors send an anonymized code link to the AC via a separate Official Comment. ICLR 2027 allows repeated revisions through the end of discussion. Point reviewers to the changes since they need not read every revision. In Phase 2 of the AAAI-27 main track, authors may respond to the AI-generated review. This does not establish permission to generate an author response.
 
 ## Sources
 
@@ -1723,10 +1735,13 @@ Follow the links beside each prompt for the underlying work. Both editions use o
 
 ## Changes
 
+- **2026-12-27** B6 checks sensitivity to a single pair. D15 checks qualitative claims after a value changes. See [cases 9–12](../../examples/CHECKS.en.md#paired-differences-and-changed-results). Both guides now cover the updated model and rebuttal notes. Stars changed for 49 of 83 repositories. We retained earlier observations where we could not verify Reddit post and comment scores or X likes, reposts and views.
+
 - **2026-12-23** Added English versions of all 63 entries, including the follow-up blocks in D4, D5, D6, D7 and E4. Clarified percentage units in C8 and evidence selection in E9. Added [synthetic checks](../../examples/CHECKS.en.md) and bilingual validation. See the [earlier history in Korean](../../paper-writing-ko/references/PROMPTS.md#변경-기록).
 
 <!-- references:start -->
 
+[EditPropBench]: https://arxiv.org/html/2605.02083v2
 [dariia-m]: https://github.com/dariia-m/my_claude_skills
 [JLGuo]: https://github.com/yuanchuzhiyuan-JLGuo/cvpr-paper-research-skill
 [Reviewability]: https://github.com/zhaodong929/Top-Conference-Reviewability-Skill

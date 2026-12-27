@@ -18,6 +18,7 @@ Read P0 and the requested entries from the [prompt collection](references/PROMPT
 |---|---|
 | Prior work and experiment comparisons | A9, A10 |
 | Structure, related work, methods and experiments | A1, B4, B5, B6 |
+| Sensitivity to one pair or changed claims after a rerun | B6, D15 |
 | Figures and tables | B7, B15 |
 | Translation, editing and shortening | C1, C2, C3, C8 |
 | Numbers, citations, code and proofs | D3, D4, D10, D11, D15 |
