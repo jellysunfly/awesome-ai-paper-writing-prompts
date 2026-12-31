@@ -17,6 +17,7 @@ Choose one of **63 prompts** for work on a CVPR, ICCV, AAAI, NeurIPS, ICLR or IC
 | A research question | [A4. Read](#a4-read-a-paper-closely) → [A2. Find a gap](#a2-find-research-gaps) → [A6. Check novelty](#a6-test-a-novelty-claim) → [A5. Decide](#a5-screen-a-research-idea) |
 | A set of baseline results | [A10. Check protocols](#a10-check-baseline-comparisons-and-checkpoint-selection) → [D12. Compare drops](#d12-compare-accuracy-under-corruption-and-the-drop-from-clean-accuracy) → [A7. Select claims](#a7-decide-which-claims-the-results-support) |
 | An experiment log that changed | [D15. Recalculate](#d15-build-a-table-to-trace-and-recalculate-reported-numbers) → [D3. Trace claims](#d3-audit-numbers-and-comparative-claims) → [D14. Check the final files](#d14-recheck-the-submission-files-after-changes) |
+| Recent related work or a revision after mock review | Use block 2 of [D4. Check contemporaneous work](#d4-audit-citations-and-find-missing-references) or [D5. Compare revisions](#d5-run-a-mock-peer-review), respectively. |
 | A first draft | [C5. Check structure](#c5-check-paragraph-structure) → [C6. Clarify scope](#c6-revise-defensive-prose) → [C2. Edit](#c2-polish-english-prose) → [C8. Classify corrections](#c8-separate-grammar-errors-from-venue-requirements) |
 | A figure and an abstract | [B15. Read the figure first](#b15-check-what-readers-learn-from-the-figures-alone) → [D13. Check for overclaims](#d13-find-overclaims-in-the-abstract-and-conclusion) |
 | A review of your own paper | [E1. Analyze](#e1-analyze-the-reviews) → [E9. Select evidence](#e9-check-which-evidence-the-rebuttal-may-include) → [E2. Respond](#e2-write-a-rebuttal) |
@@ -1012,10 +1013,10 @@ Manuscript: {.tex}   Results: {.csv, .json, logs}
 ### D4. Audit citations and find missing references
 
 - **Use when** the bibliography is final. Choose a model with web search.
-- **Sources** Overlap 24. [ARIS] checks existence, bibliographic details, and context. [ZLab-check] includes verification URLs, [R5] checks specific details, and [chgagne] cross-checks identifiers. This collection adds a batch size of 15.
+- **Sources** Overlap 24. [ARIS] checks existence, bibliographic details, and context. [ZLab-check] includes verification URLs, [R5] checks specific details, and [chgagne] cross-checks identifiers. This collection adds a batch size of 15. For contemporaneous work, distinguish the [CVPR 2027 author guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines) from the [ICCV 2027 call](https://iccv.thecvf.com/Conferences/2027/CallForPapers).
 
 ```text
-Look up each reference individually. Do not rely on memory.
+Look up each reference individually. Do not rely on memory. Search with public bibliographic metadata only. Never send manuscript passages or unpublished material.
 
 For each reference, check three things.
 1. Existence. Is there a paper with this title?
@@ -1034,23 +1035,25 @@ Process 15 references at a time and report how many remain.
 Also check for missing papers. In tests by [chgagne], nearly all the papers found came from searches that named a method or an author. Adding a year to generic keywords yielded little, as did searches beyond the eighth query.
 
 ```text
-Use web search to find papers this manuscript should have cited but missed.
+Find potentially missing citations. Use only public terms and bibliographic metadata for web searches. Never send manuscript passages or unpublished material.
 
 1. State the contribution in one sentence and list 3–5 key technical components.
 2. Identify closely related papers in the literature I provided and in bibliographies you have verified. Never invent titles to meet a quota.
 3. Mix queries that name methods, systems, or authors with queries using only synonyms or terms from neighboring fields.
 4. Verify that each candidate exists (title, authors, year, link) and check it against the manuscript's reference list.
-5. Use this format for each missing paper.
-   Reason to cite it (comparison, same method, same problem, background) | Section to cite it in | Effect on the novelty claim
-   List papers that challenge the novelty claim first.
+5. Group preprints and published versions of the same work. Document the first public date. Check the official rules for the venue, year and track for any cutoff and whether it includes that day.
+6. Assess citation and discussion separately from empirical comparison. Do not infer influence from dates. Do not automatically grant a contemporaneous-work exception to research the authors say influenced them.
+   If a rule, date or influence needed for a decision is unclear, defer only that decision and say what to verify. Do not transfer rules between venues.
+7. Start with the candidates that most affect novelty. Give one row per work.
+   Candidate and first public date evidence | Relevance and influence | Policy location | Citation and discussion | Empirical comparison | Target section and effect on novelty
 
-Manuscript: {}   .bib: {}
+Manuscript: {}   .bib: {}   Venue, year, track and official policy: {}   Author-reported influence or unknown: {}
 ```
 
 ### D5. Run a mock peer review
 
 - **Use when** you have a complete draft.
-- **Sources** Overlap 16 for independent review and 12 for locating each issue. [Best-Paper-Review] gives the authors’ strongest defense first and distinguishes how weaknesses affect claims. [jam-cc] cautions against quotas for flaws, [Liang] separates the inputs and outlines the review, and [X-Mollick] and [X-Nacke] offer multiple perspectives.
+- **Sources** Overlap 16 for independent review and 12 for locating each issue. [Best-Paper-Review] gives the authors’ strongest defense first and distinguishes how weaknesses affect claims. [jam-cc] cautions against quotas for flaws, [Liang] separates the inputs and outlines the review, and [X-Mollick] and [X-Nacke] offer multiple perspectives. Revision checks draw on the [AIRBench] [study design](https://arxiv.org/html/2612.41229v1) and the [evidence change notes](https://github.com/Galaxy-Dawn/claude-scholar/blob/a1e7249a93c01df98212d5c22d1b6dec84d2b3ec/skills/results-analysis/references/evidence-changes.md) from [claude-scholar].
 - **Note** Use this only on your own manuscript. CVPR 2027 prohibits uploading a paper assigned to you for review to an external LLM.
 
 ```text
@@ -1081,7 +1084,13 @@ Check each review comment against the manuscript and classify it as valid, a mis
 For each misreading, explain what led the reviewer astray and suggest a revision to prevent the same misunderstanding.
 Check whether any proposed fix would introduce an error into correct material. Verify each point against the manuscript even if several reviewers agree.
 
-Manuscript: {}   Review comments: {}
+If a revision is available, compare it with the original before consulting mock scores.
+- Check numbers, new experiments, claims of being first or unique, scope and dropped conditions. Even if filenames or displayed values match, check for changes to runs and evaluation conditions.
+- For each change give location | Before → after | Evidence location | Wording only / Supported change in substance / Insufficient evidence | Minimum action.
+- Retain equivalent wording. Defer unsupported changes and identify the last verified wording or evidence needed. Mark missing evidence unverified.
+- A score increase cannot verify facts. If the original is absent, mark version comparison unchecked and assess only the comments you can check.
+
+Manuscript: {}   Review comments: {}   Optional material: {revision, supporting evidence and run records}
 ```
 
 Treat mock scores as rough guides. The list of weaknesses and the passages reviewers misread are more useful. Limit review and revision to three rounds and revert to the previous draft if a revision makes the paper worse. [PaperOrchestra] reports that most gains come from the first revision.
@@ -1721,11 +1730,13 @@ These notes summarize the [policy record in the Korean edition](../../paper-writ
 | Venue | What to verify | Official documents |
 |---|---|---|
 | CVPR 2027 | Include an LLM Usage Statement before the references, even for non-use. Record proofreading. Check the one-page anonymous rebuttal rules, external link prohibition and guidance on new results. | [Author guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines) |
-| ICCV 2027 | The author AI policy was unverified in this snapshot. Keep a usage log and check the venue directly. | [Conference](https://iccv.thecvf.com/Conferences/2027) |
+| ICCV 2027 | As of 2026-12-31, author drafting and disclosure details and rebuttal format remain unverified. The call covers review confidentiality and organizer LLM use. It does not grant permission for author drafting. Rebuttal runs May 5–12, 2027 AoE. | [Main call](https://iccv.thecvf.com/Conferences/2027/CallForPapers) · [Author guidelines](https://iccv.thecvf.com/Conferences/2027/AuthorGuidelines) |
 | AAAI-27 | Wording varies by stage. Distinguish proofreading of author-written prose from generated text. Verify translation and camera-ready restrictions with the organizers. We verified the presentation and final-version text directly on 2026-12-27. The publication policy record still relies on an earlier indexed excerpt. | [Call](https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/) · [Author policy](https://aaai.org/conference/aaai/aaai-27/policies-aaai-27-authors/) · [Presentation and final version](https://aaai.org/conference/aaai/aaai-27/policies-for-aaai-27-authors/) · [Publication policy](https://aaai.org/aaai-publications/aaai-publication-policies-guidelines/) |
 | NeurIPS 2026 | Check item 16 for substantive or nonstandard LLM use in the main track. Routine writing assistance that leaves the scientific method and rigor intact is treated separately. Position papers have separate rules. | [Handbook](https://neurips.cc/Conferences/2026/MainTrackHandbook) · [Checklist](https://neurips.cc/public/guides/PaperChecklist) · [Position papers](https://blog.neurips.cc/2026/06/02/ai-generated-papers-in-the-neurips-2026-position-paper-track/) |
 | ICLR 2027 | Include the AI use statement and complete the form. Check mandatory disclosure for translation, scientific reasoning and experimental work. Distinguish the revised manuscript page limit from response limits. | [Guidelines](https://iclr.cc/Conferences/2027/AuthorGuidelines) · [AI use](https://iclr.cc/Conferences/2027/AIPolicyForAuthors) |
 | ICML 2027 | Include the unnumbered AI Disclosure Statement. Record substantive translation, drafting and research assistance with verification steps. The author feedback period does not allow a revised manuscript. | [Instructions](https://icml.cc/Conferences/2027/AuthorInstructions) · [AI policy](https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors) |
+
+**Contemporaneous work and D4 · checked 2026-12-31.** The CVPR 2027 main conference generally expects authors to cite and discuss relevant work first public on or after 2026-09-15 and compare empirically where reasonably feasible. ICCV 2027 generally treats work appearing online on or after 2027-01-11 as contemporaneous and does not require comparisons to it. Both count work that influenced the submission as prior work regardless of date. ICCV explicitly requires citing and discussing it. See the official links above.
 
 **Rebuttal details checked on 2026-12-27** · The NeurIPS 2026 main track handbook allows 10,000 characters per review and no additional files. New results may clarify questions, but decisions rest on the original submission. Keep links out of rebuttals. Only if reviewers request code may authors send an anonymized code link to the AC via a separate Official Comment. ICLR 2027 allows repeated revisions through the end of discussion. Point reviewers to the changes since they need not read every revision. In Phase 2 of the AAAI-27 main track, authors may respond to the AI-generated review. This does not establish permission to generate an author response.
 
@@ -1735,6 +1746,8 @@ Follow the links beside each prompt for the underlying work. Both editions use o
 
 ## Changes
 
+- **2026-12-31** D4 distinguishes contemporaneous work from prior influences. D5 checks revisions against the original evidence. Added [cases 13–16](../../examples/CHECKS.en.md#contemporaneous-work-and-revisions), AIRBench and the ICCV 2027 call. Stars changed for 55 of the existing 83 repositories. Earlier Reddit post and comment scores and X likes, reposts and views remain unchanged where current values were unverified.
+
 - **2026-12-27** B6 checks sensitivity to a single pair. D15 checks qualitative claims after a value changes. See [cases 9–12](../../examples/CHECKS.en.md#paired-differences-and-changed-results). Both guides now cover the updated model and rebuttal notes. Stars changed for 49 of 83 repositories. We retained earlier observations where we could not verify Reddit post and comment scores or X likes, reposts and views.
 
 - **2026-12-23** Added English versions of all 63 entries, including the follow-up blocks in D4, D5, D6, D7 and E4. Clarified percentage units in C8 and evidence selection in E9. Added [synthetic checks](../../examples/CHECKS.en.md) and bilingual validation. See the [earlier history in Korean](../../paper-writing-ko/references/PROMPTS.md#변경-기록).
@@ -1742,6 +1755,7 @@ Follow the links beside each prompt for the underlying work. Both editions use o
 <!-- references:start -->
 
 [EditPropBench]: https://arxiv.org/html/2605.02083v2
+[AIRBench]: https://github.com/12869741/AIRBench
 [dariia-m]: https://github.com/dariia-m/my_claude_skills
 [JLGuo]: https://github.com/yuanchuzhiyuan-JLGuo/cvpr-paper-research-skill
 [Reviewability]: https://github.com/zhaodong929/Top-Conference-Reviewability-Skill

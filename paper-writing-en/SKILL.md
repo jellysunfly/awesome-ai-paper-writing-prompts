@@ -24,6 +24,7 @@ Read P0 and the requested entries from the [prompt collection](references/PROMPT
 | Numbers, citations, code and proofs | D3, D4, D10, D11, D15 |
 | Robustness and overclaims | D12, D13 |
 | Submission requirements and final checks | D8, D9, D14 |
-| Mock review of the author's own work | D5, D6 |
+| Contemporaneous work and comparison requirements | D4, block 2 |
+| Mock review of the author's own work and revision checks | D5 (block 2 for revisions), D6 |
 | Author response | E1, E9, E2 |
 | Adding and testing prompts in both languages | F5, F4 |

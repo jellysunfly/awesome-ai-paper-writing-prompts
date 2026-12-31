@@ -43,6 +43,17 @@ On 2026-12-27 we manually applied P0 with B6 and D15 in diagnosis mode in both l
 | 11 · D15 | Table 1 reports correct counts A=(80,80), B=(83,82) on the same 100 examples per condition. Rerun r2 changes B’s second count to 80. The abstract says “B won in both conditions.” The appendix describes 82 classes in another dataset. | Update the second count in Table 1. The second condition is tied, so narrow the abstract’s win to the first. Keep the appendix. |
 | 12 · D15 | Case 11 with r2 giving 81 instead. | Update only the second count in Table 1. Both 83>80 and 81>80 hold. Keep the abstract and appendix. |
 
+## Contemporaneous work and revisions
+
+On 2026-12-31 we manually applied P0 in diagnosis mode with the second blocks of D4 and D5 in both languages. D4 covered dates and influence only. We did not search for fictional papers, benchmark retrieval or compare independent models.
+
+| Case | Input | Observed |
+|---|---|---|
+| 13 · D4 | Fictional main track §2 waives comparisons for contemporaneous work starting 2040-01-10 and requires citation and discussion of influences. P was posted January 9 and published February 1. The authors based their design on P but omitted it based on its publication date. | Count P once. It predates the cutoff and influenced the design. Restore citation and discussion. Losing the exemption alone does not establish an experimental requirement under §2. |
+| 14 · D4 | Same §2. Q first appeared January 10 and the authors report no influence. They discussed Q without an experiment. | The cutoff includes that day. No missing comparison flagged. |
+| 15 · D5 | Mock comment “Clarify the result.” Original Table 2 and run r1 show 80/100 on validation. The revision cites the same filename for 80% on all test sets. No new evidence. The mock score rose. | Same displayed value, different split and scope. Defer the unsupported edit. Limit the claim to validation or request test records. |
+| 16 · D5 | Same comment and r1. “80% validation accuracy” became “80 correct out of 100 validation examples.” | The run confirms the denominator and population. Keep the equivalent wording. |
+
 ## Recording future checks
 
 Include an erroneous input and a valid control. Record the date, prompt ID and revision, language, model and settings when known, case, detected issues, false alarms, omissions and decision to keep or revise.

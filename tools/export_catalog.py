@@ -4,7 +4,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
-from manage import ROOT, DOC, REF, sections, read_rows, validate
+from manage import ROOT, DOC, REF, sections, read_rows, validate, prompt_sources
 
 def export(path):
     doc = DOC.read_text(encoding="utf-8")
@@ -12,8 +12,11 @@ def export(path):
     validate(doc,list(gh.values()))
     refs = dict(REF.findall(doc))
     ids = defaultdict(list)
+    direct = defaultdict(list)
     for prompt,(_,paragraph,_) in sections(doc).items():
         text = re.sub(r'^```text\n.*?^```','',paragraph,flags=re.M|re.S)
+        for url in prompt_sources(paragraph)[1]:
+            direct[url].append(prompt)
         for key,url in refs.items():
             if f"[{key}]" in text or url in text:
                 ids[key].append(prompt)
@@ -51,6 +54,11 @@ def export(path):
         else:
             row=["기타",key,urlparse(url).hostname,"추가 자료",url,linked]+[""]*11
         data.append(row)
+    # A prompt may cite an official page before the venue table does.
+    policies = set()
+    for section in re.split(r"^## ", doc, flags=re.M):
+        if section.startswith("학회별 AI 사용 규정\n"):
+            policies.update(prompt_sources(section)[1])
     extra = set(refs.values())
     heading = ""
     for line in doc.splitlines():
@@ -60,8 +68,8 @@ def export(path):
             if url in extra:
                 continue
             extra.add(url)
-            kind="제외 기록" if heading.startswith("뺀 자료") else ("학회 안내·회고" if heading=="학회별 AI 사용 규정" else "세부 문서·보조 출처")
-            data.append(["참고 자료","",urlparse(url).hostname,kind,url,"",label,"","","","","","본문 확인 범위 참고","","","",""])
+            kind="제외 기록" if heading.startswith("뺀 자료") else ("학회 안내·회고" if url in policies else "세부 문서·보조 출처")
+            data.append(["참고 자료","",urlparse(url).hostname,kind,url," · ".join(direct[url]),label,"","","","","","본문 확인 범위 참고","","","",""])
     with path.open('w',encoding="utf-8-sig",newline='') as handle:
         w=csv.writer(handle,lineterminator='\n')
         w.writerow(columns)
